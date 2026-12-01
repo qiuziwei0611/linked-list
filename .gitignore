@@ -1,0 +1,17 @@
+# Visual Studio 编译产物
+.vs/
+x64/
+Debug/
+Release/
+ipch/
+
+# 用户本地配置
+*.user
+*.suo
+*.vcxproj.bak
+
+# IntelliSense 数据库
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
