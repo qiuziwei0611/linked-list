@@ -6,8 +6,11 @@ typedef struct Linklist
 	int data;
 	struct Linklist* next;
 }Link;
+
 void PrintList(Link* head);
 Link* InsertTail(Link* head, int data);
+Link* DeleteByValue(Link* head, int value);
+
 int main()
 {
 	Link* head = NULL;//定义头
@@ -32,9 +35,14 @@ int main()
 	free(n1);//malloc用后free
 	free(n2);
 	free(n3);*/
-	head = InsertTail(head,66);
-	head = InsertTail(head,55);
+	head = InsertTail(head,66);//head变了，变成第一个节点的指针
+	head = InsertTail(head,55);//head值不变
 	head = InsertTail(head,99);
+
+	PrintList(head);
+
+	head=DeleteByValue(head, 66);//删头
+	head=DeleteByValue(head,99);
 
 	PrintList(head);
 
@@ -59,6 +67,7 @@ void PrintList(Link* head)
 		cur = cur->next;
 	}
 	printf("NULL");
+	printf("\n");
 }
 
 Link* InsertTail(Link* head, int data)//Link *,结构体指针函数
@@ -81,4 +90,31 @@ Link* InsertTail(Link* head, int data)//Link *,结构体指针函数
 		cur->next = newlink;
 		return head;//因为要有返回值
 	}
+}
+//都是return head,是因为打印的时候用
+/* ========== 按值删除 ========== */
+Link* DeleteByValue(Link* head, int value)//value：要删的值
+{
+	Link* pre = NULL;
+	Link* cur = head;//head存第一个节点的首地址，所有head->data=66
+	while (cur != NULL)
+	{
+		if (cur->data == value)//找到要删的值了
+		{
+			if (pre == NULL)//要删的值是第一个节点，把head指向的值改为第二个节点的地址
+			{
+				head = cur->next;
+			}
+			else//要删的值不是第一个节点 
+			{
+				pre->next = cur->next;
+			}
+			free(cur);//释放即删除
+			return head;
+		}
+		//这轮没找到不执行上面的
+		pre = cur;
+		cur = cur->next;
+	}
+	return head;//全程走完了还没找到
 }

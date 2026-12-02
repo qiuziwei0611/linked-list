@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="打印.c">
+    <ClCompile Include="print and create.c">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
